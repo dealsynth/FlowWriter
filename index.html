@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlowWriter by DealSynth - Elite AI Copy for Modern Creators</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,12 +13,11 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: #0a0a0a;
-            color: #e5e5e5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #ffffff;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            position: relative;
             overflow-x: hidden;
         }
 
@@ -27,116 +26,203 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 100vh;
-            background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
-            pointer-events: none;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(79, 70, 229, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
             z-index: 0;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
-            position: relative;
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.03;
             z-index: 1;
-            flex: 1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-            animation: fadeInDown 0.8s ease;
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .brand {
-            font-size: 2.5rem;
+        .top-bar {
+            display: flex;
+            align-items: center;
+            padding: 2rem 0;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
             font-weight: 700;
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #c084fc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
         }
 
-        .by-dealsynth {
-            font-size: 0.9rem;
-            color: #888;
-            font-weight: 300;
-            letter-spacing: 0.05em;
+        .brand-by {
+            font-size: 0.7rem;
+            color: #6b7280;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
-        .tagline {
-            color: #999;
-            font-size: 1.1rem;
-            font-weight: 300;
-            margin-top: 0.75rem;
-            letter-spacing: 0.02em;
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 0;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            font-weight: 400;
+            letter-spacing: -0.01em;
         }
 
         .main-card {
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 720px;
+            background: rgba(17, 17, 17, 0.5);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 24px;
             padding: 3rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            animation: fadeInUp 0.8s ease;
-            margin-bottom: 2rem;
+            box-shadow: 
+                0 0 0 1px rgba(139, 92, 246, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 80px rgba(139, 92, 246, 0.05);
+            animation: fadeInUp 1s ease;
+            transition: all 0.4s ease;
+        }
+
+        .main-card:hover {
+            border-color: rgba(139, 92, 246, 0.15);
+            box-shadow: 
+                0 0 0 1px rgba(139, 92, 246, 0.2),
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(139, 92, 246, 0.1);
         }
 
         .form-group {
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
         }
 
         label {
             display: block;
             margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #b4b4b4;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #9ca3af;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
         }
 
         textarea {
             width: 100%;
-            background: rgba(30, 30, 30, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             padding: 1.25rem;
-            color: #e5e5e5;
+            color: #ffffff;
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
             resize: vertical;
             min-height: 140px;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            line-height: 1.6;
         }
 
         textarea:focus {
             outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 
+                0 0 0 3px rgba(139, 92, 246, 0.08),
+                0 8px 24px rgba(139, 92, 246, 0.1);
         }
 
         textarea::placeholder {
-            color: #666;
+            color: #6b7280;
         }
 
         select {
             width: 100%;
-            background: rgba(30, 30, 30, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
-            padding: 1rem 1.25rem;
-            color: #e5e5e5;
+            padding: 1.1rem 1.25rem;
+            color: #ffffff;
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23999' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 1.25rem center;
             padding-right: 3rem;
@@ -144,29 +230,52 @@
 
         select:focus {
             outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 
+                0 0 0 3px rgba(139, 92, 246, 0.08),
+                0 8px 24px rgba(139, 92, 246, 0.1);
         }
 
         .generate-btn {
             width: 100%;
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
             color: white;
             border: none;
             border-radius: 16px;
-            padding: 1.25rem;
-            font-size: 1.1rem;
-            font-weight: 600;
+            padding: 1.35rem;
+            font-size: 1.05rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             letter-spacing: 0.02em;
             position: relative;
             overflow: hidden;
+            box-shadow: 
+                0 0 0 1px rgba(139, 92, 246, 0.2),
+                0 8px 24px rgba(139, 92, 246, 0.25);
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s ease;
         }
 
         .generate-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            box-shadow: 
+                0 0 0 1px rgba(139, 92, 246, 0.3),
+                0 16px 40px rgba(139, 92, 246, 0.35);
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
         }
 
         .generate-btn:active {
@@ -180,14 +289,14 @@
         }
 
         .result-container {
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             opacity: 0;
-            animation: fadeIn 0.5s ease forwards;
+            animation: fadeIn 0.6s ease forwards;
         }
 
         .result-box {
-            background: rgba(30, 30, 30, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
             padding: 2rem;
             position: relative;
@@ -199,47 +308,50 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.75rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .result-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #999;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #8b5cf6;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
         }
 
         .copy-btn {
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            color: #6366f1;
-            padding: 0.6rem 1.25rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: #a78bfa;
+            padding: 0.65rem 1.35rem;
             border-radius: 10px;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.02em;
         }
 
         .copy-btn:hover {
-            background: rgba(99, 102, 241, 0.2);
-            border-color: #6366f1;
+            background: rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-1px);
         }
 
         .copy-btn.copied {
             background: rgba(34, 197, 94, 0.1);
             border-color: rgba(34, 197, 94, 0.3);
-            color: #22c55e;
+            color: #4ade80;
         }
 
         .loading {
             text-align: center;
-            padding: 2rem;
-            color: #999;
+            padding: 2.5rem;
+            color: #9ca3af;
             font-style: italic;
+            font-weight: 500;
         }
 
         .loading::after {
@@ -247,82 +359,50 @@
             animation: dots 1.5s steps(4, end) infinite;
         }
 
-        .demo-box {
-            background: rgba(99, 102, 241, 0.05);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 16px;
-            padding: 1.5rem;
-            margin-bottom: 3rem;
-            animation: fadeIn 1s ease;
-        }
-
-        .demo-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #6366f1;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.75rem;
-        }
-
-        .demo-text {
-            color: #b4b4b4;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
         footer {
             text-align: center;
-            padding: 3rem 2rem 2rem;
-            color: #666;
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: auto;
+            padding: 3rem 2rem 2.5rem;
+            color: #4b5563;
+            font-size: 0.85rem;
+            font-weight: 500;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            letter-spacing: 0.02em;
         }
 
         .footer-brand {
-            font-weight: 600;
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
         }
 
         .footer-links {
-            margin-top: 1rem;
+            margin-top: 1.25rem;
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
         .footer-links a {
-            color: #888;
+            color: #6b7280;
             text-decoration: none;
-            transition: color 0.3s ease;
-            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
         }
 
         .footer-links a:hover {
-            color: #6366f1;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            color: #8b5cf6;
         }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -331,12 +411,8 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @keyframes dots {
@@ -347,121 +423,97 @@
 
         @media (max-width: 768px) {
             .container {
-                padding: 1.5rem;
+                padding: 0 1.25rem;
             }
 
-            .brand {
-                font-size: 2rem;
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
             }
 
             .main-card {
                 padding: 2rem 1.5rem;
             }
 
-            .tagline {
-                font-size: 1rem;
+            .top-bar {
+                padding: 1.5rem 0;
             }
         }
     </style>
 </head>
 <body>
     <div class="bg-gradient"></div>
+    <div class="noise"></div>
     
     <div class="container">
-        <header>
-            <div class="brand">FlowWriter</div>
-            <div class="by-dealsynth">by DealSynth</div>
-            <div class="tagline">Elite AI Copy for Modern Creators</div>
-        </header>
-
-        <div class="demo-box">
-            <div class="demo-label">✨ Try it now</div>
-            <div class="demo-text">
-                "I'm launching a premium productivity course for entrepreneurs. Give me an Instagram caption that's bold, aspirational, and creates urgency."
+        <div class="top-bar">
+            <div class="logo-container">
+                <div class="logo-icon">F</div>
+                <div class="brand-text">
+                    <div class="brand-name">FlowWriter</div>
+                    <div class="brand-by">by DealSynth</div>
+                </div>
             </div>
         </div>
 
-        <div class="main-card">
-            <form id="contentForm">
-                <div class="form-group">
-                    <label for="prompt">What do you want to create?</label>
-                    <textarea 
-                        id="prompt" 
-                        placeholder="Describe your content... (e.g., 'I'm launching a fitness course, need an engaging Instagram caption')"
-                        required
-                    ></textarea>
-                </div>
+        <div class="main-content">
+            <div class="hero-section">
+                <h1 class="hero-title">Elite AI Copy in Seconds</h1>
+                <p class="hero-subtitle">Premium content that converts. Built for modern creators.</p>
+            </div>
 
-                <div class="form-group">
-                    <label for="contentType">Content Type</label>
-                    <select id="contentType" required>
-                        <option value="instagram">Instagram Caption</option>
-                        <option value="twitter">X (Twitter) Thread</option>
-                        <option value="tiktok">TikTok Hook</option>
-                        <option value="linkedin">LinkedIn Post</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="generate-btn" id="generateBtn">
-                    Generate Content
-                </button>
-            </form>
-
-            <div id="resultContainer" class="result-container" style="display: none;">
-                <div class="result-box">
-                    <div class="result-header">
-                        <span class="result-label" id="resultLabel">Your Content</span>
-                        <button class="copy-btn" id="copyBtn">Copy</button>
+            <div class="main-card">
+                <form id="contentForm">
+                    <div class="form-group">
+                        <label for="prompt">Describe Your Content</label>
+                        <textarea 
+                            id="prompt" 
+                            placeholder="Example: I'm launching a premium productivity course for entrepreneurs who want to 10x their output..."
+                            required
+                        ></textarea>
                     </div>
-                    <div id="resultText"></div>
+
+                    <div class="form-group">
+                        <label for="contentType">Platform</label>
+                        <select id="contentType" required>
+                            <option value="instagram">Instagram Caption</option>
+                            <option value="twitter">X (Twitter) Thread</option>
+                            <option value="tiktok">TikTok Hook</option>
+                            <option value="linkedin">LinkedIn Post</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        Generate Premium Content
+                    </button>
+                </form>
+
+                <div id="resultContainer" class="result-container" style="display: none;">
+                    <div class="result-box">
+                        <div class="result-header">
+                            <span class="result-label" id="resultLabel">Your Content</span>
+                            <button class="copy-btn" id="copyBtn">Copy</button>
+                        </div>
+                        <div id="resultText"></div>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <footer>
+            <div>Powered by <span class="footer-brand">DealSynth</span> — Elite AI Tools for Digital Hustlers • © 2025</div>
+            <div class="footer-links">
+                <a href="#terms">TERMS</a>
+                <a href="#privacy">PRIVACY</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+        </footer>
     </div>
 
-    <footer>
-        <div>Powered by <span class="footer-brand">DealSynth</span> — Elite AI Tools for Digital Hustlers • © 2025</div>
-        <div class="footer-links">
-            <a href="#terms">Terms</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </footer>
-
     <script>
-        const contentTemplates = {
-            instagram: {
-                label: 'Instagram Caption',
-                examples: [
-                    "🚀 Your comfort zone called. It wants you to stay mediocre.\n\nBut here's what winners do differently: They invest in themselves when it's uncomfortable. They level up when everyone else is scrolling.\n\nMy new productivity course drops in 48 hours. Early access closes tomorrow.\n\nAre you in, or are you watching from the sidelines again?\n\n✨ Link in bio. Let's build something extraordinary.\n\n#ProductivityHacks #EntrepreneurLife #LevelUp",
-                    "💎 The secret to success? It's not talent. It's not luck.\n\nIt's systems.\n\nI spent 5 years building the framework that took my business from $0 to 7 figures. Now I'm giving you the exact blueprint.\n\nLimited spots. Premium results. Zero fluff.\n\nDM me 'FLOW' if you're ready to transform your hustle into empire.\n\n#BusinessGrowth #DigitalEntrepreneur #Success",
-                    "⚡ Everyone wants results. Nobody wants to do the work.\n\nThat's why 97% of people fail.\n\nBut you? You're different. You're here because you know there's more.\n\nMy course isn't for everyone. It's for the 3% ready to dominate.\n\nAre you in?\n\n👇 Swipe to see what's inside\n\n#GrowthMindset #EntrepreneurTips #WinningMindset"
-                ]
-            },
-            twitter: {
-                label: 'X Thread',
-                examples: [
-                    "I made $500K in 12 months using one simple productivity system.\n\nHere's the exact framework (save this thread):\n\n🧵👇\n\n1/ Most people fail because they confuse being busy with being productive.\n\nBusyness is a drug. Productivity is a science.\n\nThe difference? Systems.\n\n2/ The 3-Block Method:\n- Deep Work (morning)\n- Shallow Work (afternoon)  \n- Creative Work (evening)\n\nThis alone 10x'd my output.\n\n3/ Here's what nobody tells you:\n\nYour calendar is your business plan.\n\nIf it's not scheduled, it doesn't exist.\n\n4/ I teach this full system in my new course.\n\n48-hour early access window.\n\nDM for details.\n\nLet's build different. 🚀",
-                    "The best advice I ever got:\n\n\"Stop learning. Start earning.\"\n\nHere's what that means:\n\n🧵👇\n\n1/ You don't have an information problem.\n\nYou have an execution problem.\n\nAnother course won't save you. Action will.\n\n2/ But here's the catch:\n\nYou need the RIGHT system to execute on.\n\nRandom action = random results.\n\n3/ That's why I built a course that's 20% learning, 80% doing.\n\nNo theory. Just implementation.\n\n4/ If you're tired of consuming and ready to create, link in bio.\n\nLet's make moves. 💪"
-                ]
-            },
-            tiktok: {
-                label: 'TikTok Hook',
-                examples: [
-                    "POV: You just realized you've been productive wrong your entire life 😳\n\n[Show calendar/planner]\n\nI used to work 80-hour weeks and got nowhere. Then I learned this ONE system...\n\n[Dramatic pause]\n\nNow I work 4 hours a day and make 10x more.\n\nWant the blueprint? Link in bio. But only if you're serious.\n\n#ProductivityHacks #EntrepreneurLife #TimeManagement",
-                    "Stop what you're doing. This will change your life.\n\n[Point at camera]\n\nIf you're working hard but not seeing results, you're missing ONE thing:\n\nSystems.\n\n[Show before/after]\n\nI went from broke to 6 figures in 8 months using this framework.\n\nIt's not sexy. But it WORKS.\n\nDM me 'SYSTEM' for the full breakdown 🚀\n\n#BusinessTips #MakeMoneyOnline #Success",
-                    "Everyone's talking about working smarter, not harder.\n\nBut nobody's showing you HOW.\n\n[Transition]\n\nUntil now.\n\nI'm dropping my complete productivity system that made me $500K.\n\nBut here's the thing - it's not for everyone.\n\nOnly click the link if you're ready to actually DO the work.\n\n#Entrepreneurship #ProductivityTips #SuccessMindset"
-                ]
-            },
-            linkedin: {
-                label: 'LinkedIn Post',
-                examples: [
-                    "I learned something painful last year:\n\nWorking harder doesn't mean working better.\n\nI was putting in 80-hour weeks, hustling non-stop, and my business was barely growing.\n\nThen I discovered what elite performers do differently:\n\nThey build systems, not to-do lists.\n\nHere's what changed for me:\n\n→ Structured my day into 3 productivity blocks\n→ Automated 60% of repetitive tasks  \n→ Focused only on high-leverage activities\n\nThe result? 10x output in half the time.\n\nI've codified this entire framework into a comprehensive course for entrepreneurs and creators who are done with the grind and ready for real growth.\n\nEarly access opens tomorrow. Limited spots available.\n\nDM me or comment 'INTERESTED' if you want details.\n\nLet's build smarter, together.\n\n#Productivity #Entrepreneurship #BusinessGrowth #ProfessionalDevelopment",
-                    "Unpopular opinion:\n\nMost productivity advice is garbage.\n\nWake up at 5am. Do cold showers. Meditate for an hour.\n\nNone of that matters if you don't have a SYSTEM.\n\nAfter 7 years of trial and error, I've built a framework that actually works:\n\n✓ No overwhelm\n✓ No burnout  \n✓ Maximum results\n\nIt's the same system that took me from struggling freelancer to multiple 6-figure businesses.\n\nAnd I'm sharing the complete blueprint in my new course.\n\nThis isn't theory. It's battle-tested strategies from the trenches.\n\nIf you're serious about leveling up, let's connect.\n\n#EntrepreneurMindset #BusinessStrategy #ProductivityTips"
-                ]
-            }
-        };
-
         const form = document.getElementById('contentForm');
         const generateBtn = document.getElementById('generateBtn');
         const resultContainer = document.getElementById('resultContainer');
@@ -471,63 +523,115 @@
         const promptInput = document.getElementById('prompt');
         const contentTypeSelect = document.getElementById('contentType');
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const prompt = promptInput.value.trim();
-            const contentType = contentTypeSelect.value;
-
-            if (!prompt) return;
-
-            generateBtn.disabled = true;
-            generateBtn.textContent = 'Writing your content...';
-            
-            resultContainer.style.display = 'block';
-            resultText.innerHTML = '<div class="loading">Crafting your elite content</div>';
-
-            await new Promise(resolve => setTimeout(resolve, 2000));
-
-            const template = contentTemplates[contentType];
-            const randomExample = template.examples[Math.floor(Math.random() * template.examples.length)];
-            
-            resultLabel.textContent = template.label;
-            resultText.textContent = randomExample;
-
-            generateBtn.disabled = false;
-            generateBtn.textContent = 'Generate Content';
-        });
-
-        copyBtn.addEventListener('click', async () => {
-            const text = resultText.textContent;
-            
-            try {
-                await navigator.clipboard.writeText(text);
-                copyBtn.textContent = 'Copied!';
-                copyBtn.classList.add('copied');
-                
-                setTimeout(() => {
-                    copyBtn.textContent = 'Copy';
-                    copyBtn.classList.remove('copied');
-                }, 2000);
-            } catch (err) {
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                textArea.style.position = 'fixed';
-                textArea.style.opacity = '0';
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                
-                copyBtn.textContent = 'Copied!';
-                copyBtn.classList.add('copied');
-                
-                setTimeout(() => {
-                    copyBtn.textContent = 'Copy';
-                    copyBtn.classList.remove('copied');
-                }, 2000);
-            }
-        });
-    </script>
-</body>
-</html>
+        // Content generation patterns
+        const patterns = {
+            instagram: [
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `🚀 ${topic}\n\nHere's what most people miss:\n\n→ Success isn't about luck\n→ It's about systems\n→ And taking action when it's uncomfortable\n\nI'm sharing everything I learned the hard way.\n\nAre you in or are you out?\n\n✨ DM me 'READY' to level up\n\n#Growth #Success #Entrepreneur`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `💎 ${topic}\n\nThe truth nobody tells you?\n\nYou don't need more information. You need better execution.\n\nStop consuming. Start creating.\n\nLink in bio for the complete system.\n\n#Hustle #DigitalCreator #LevelUp`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nEveryone wants the results. Nobody wants the process.\n\nThat's the difference between dreamers and builders.\n\nWhich one are you?\n\nComment below 👇\n\n#EntrepreneurLife #BuildInPublic #Success`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `⚡ ${topic}\n\n"The best time to start was yesterday. The second best time is now."\n\nI'm living proof this works.\n\nFrom zero to six figures using one simple framework.\n\nWant to know how? Check the link in bio.\n\n#Motivation #BusinessGrowth #SuccessStory`,
+                    useQuote: true
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `🎯 ${topic}\n\nHot take: Your comfort zone is killing your potential.\n\nI stayed comfortable for 3 years. Made $0.\n\nThen I took a risk. Everything changed.\n\nWhat's holding YOU back?\n\n#MindsetShift #Entrepreneur #TakeAction`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nMost people overcomplicate this.\n\nThe formula is simple:\n1. Learn the system\n2. Execute daily\n3. Iterate based on results\n\nThat's it. That's the secret.\n\nSave this post for later.\n\n#BusinessTips #Productivity #Success`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `💪 ${topic}\n\nI see a lot of people waiting for "the perfect moment."\n\nHere's the reality: It doesn't exist.\n\nStart messy. Refine later. But START.\n\nYour future self will thank you.\n\n#StartNow #EntrepreneurMindset #NoExcuses`,
+                    useQuote: false
+                }
+            ],
+            twitter: [
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `${topic}\n\nHere's the framework nobody talks about:\n\n🧵👇\n\n1/ Most people fail because they focus on tactics, not systems.\n\nTactics change. Systems scale.\n\n2/ The 3-step method I use:\n\n• Morning: Deep focus work\n• Afternoon: Execution mode\n• Evening: Strategic planning\n\nSimple but powerful.\n\n3/ Results speak for themselves:\n\n→ 10x productivity\n→ Half the stress\n→ Actual progress\n\n4/ Want the full breakdown? DM me.\n\nLet's build different. 🚀`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nA thread on what I learned the hard way:\n\n1/ You don't have an information problem.\n\nYou have an execution problem.\n\n2/ Stop learning. Start doing.\n\nEvery course, every book, every video is just delaying action.\n\n3/ The only thing that matters:\n\nShipping. Daily.\n\n4/ That's it. That's the tweet.\n\nRT if this hit home.`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `${topic}\n\nLet me save you 3 years of mistakes:\n\n🧵\n\n1/ "Work harder" is terrible advice.\n\nWork smarter. Build systems.\n\n2/ Your calendar = your priorities.\n\nIf it's not scheduled, it won't happen.\n\n3/ Focus > hustle.\n\n4 focused hours beats 12 distracted ones.\n\n4/ Consistency compounds.\n\nShow up daily. Watch what happens.\n\n5/ Follow for more real talk on building online 💪`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `${topic}\n\nUnpopular opinion incoming:\n\n🧵\n\n1/ Most productivity advice is garbage.\n\nWake up at 5am? Cold showers? Doesn't matter if you have no system.\n\n2/ Here's what actually works:\n\n✓ Clear goals\n✓ Simple processes\n✓ Daily execution\n\n3/ I went from overwhelmed to organized in 30 days using this.\n\n4/ Want the full system? Link in bio.\n\nLet's win together 🎯`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nThe hardest lesson I learned:\n\n1/ Nobody is coming to save you.\n\n2/ Your success is 100% your responsibility.\n\n3/ Stop waiting for permission. Start building.\n\n4/ The best time was 5 years ago. The second best time is now.\n\n5/ RT if you needed this reminder.`,
+                    useQuote: false
+                }
+            ],
+            tiktok: [
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `POV: ${topic} 😳\n\n[Hook them in first 3 seconds]\n\nI used to think success was about working 24/7.\n\nThen I discovered this ONE thing that changed everything...\n\n[Build tension]\n\nNow I work 4 hours a day and make 10x more.\n\nWant to know the secret? \n\nComment 'FLOW' and I'll send you the breakdown 🚀\n\n#Success #ProductivityHacks #EntrepreneurLife`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `Stop scrolling. This will change your life. 🎯\n\n${topic}\n\n[Show before/after or transformation]\n\nEveryone's talking about working smarter, not harder.\n\nBut nobody shows you HOW.\n\nUntil now.\n\nDM me 'SYSTEM' for the complete guide.\n\nBut only if you're actually ready to do the work 💪\n\n#BusinessTips #MakeMoneyOnline #SuccessMindset`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\n[Point at camera]\n\nIf you're working hard but seeing zero results, you're missing ONE thing.\n\nSystems.\n\n[Transition]\n\nI went from broke to six figures in 8 months using this exact framework.\n\nIt's not sexy. But it WORKS.\n\nLink in bio. Let's get it.\n\n#Entrepreneur #SuccessTips #Motivation`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `📢 Attention! ${topic}\n\n[Grab attention immediately]\n\nThe biggest lie you've been told:\n\n"Just work harder."\n\nNah. Work SMARTER.\n\n[Show the solution]\n\nI'm dropping my complete framework for FREE.\n\nComment 'READY' if you want it 👇\n\n#GrowthMindset #HustleCulture #SuccessFormula`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: true,
+                    structure: (topic) => `🔥 ${topic}\n\nReal talk: Most people are doing this WRONG.\n\n[Show common mistakes]\n\nThey grind 80 hours a week and stay broke.\n\nMeanwhile, I work 20 hours and...\n\n[Show results]\n\nWant to know the difference?\n\nSave this video and follow for part 2 ⚡\n\n#BusinessGrowth #ProductivityTips #SmartWork`,
+                    useQuote: false
+                }
+            ],
+            linkedin: [
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nI learned something painful last year:\n\nWorking harder doesn't mean working better.\n\nI was putting in 80-hour weeks, hustling non-stop, and my business was barely growing.\n\nThen I discovered what elite performers do differently:\n\nThey build systems, not to-do lists.\n\nHere's what changed for me:\n\n→ Structured my day into focused blocks\n→ Automated repetitive tasks\n→ Prioritized high-leverage activities only\n\nThe result? 10x output in half the time.\n\nWhat's one system you've built that transformed your productivity?\n\n#Leadership #Productivity #BusinessGrowth`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nUnpopular opinion:\n\nMost productivity advice is surface-level.\n\nWake up early. Exercise. Meditate.\n\nAll good habits. But they miss the point.\n\nReal productivity comes from:\n\n✓ Clear systems\n✓ Ruthless prioritization\n✓ Consistent execution\n\nI spent 5 years learning this the hard way.\n\nNow I help others skip the trial and error.\n\nWhat's the best productivity lesson you've learned?\n\n#ProfessionalDevelopment #CareerGrowth #Leadership`,
+                    useQuote: false
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\n"The secret to success is systems, not hustle." - Someone smarter than me\n\nAfter 7 years of entrepreneurship, I finally understand this.\n\nYou can't scale chaos. You can only scale order.\n\nHere's my framework:\n\n1. Document everything\n2. Automate what's repeatable\n3. Delegate what's scalable\n4. Focus on what only YOU can do\n\nThis took me from overwhelmed freelancer to 6-figure business owner.\n\nWhat's your biggest business challenge right now?\n\n#Entrepreneurship #BusinessStrategy #ScalingUp`,
+                    useQuote: true
+                },
+                {
+                    hasEmoji: false,
+                    structure: (topic) => `${topic}\n\nA thread on lessons from building in public:\n\nI've been sharing my journey for 18 months now.\n\nHere's what I've learned:\n\n→ Transparency builds trust faster than anything\n→ Your struggles resonate more than your wins\n→ Consistency matters more than perfection\n→
