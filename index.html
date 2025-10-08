@@ -72,17 +72,21 @@
         }
 
         .logo-icon {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            font-weight: 700;
-            color: white;
             box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+            position: relative;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
         }
 
         .brand-text {
@@ -290,8 +294,13 @@
 
         .result-container {
             margin-top: 2.5rem;
+            display: none;
             opacity: 0;
             animation: fadeIn 0.6s ease forwards;
+        }
+
+        .result-container.show {
+            display: block;
         }
 
         .result-box {
@@ -451,7 +460,11 @@
     <div class="container">
         <div class="top-bar">
             <div class="logo-container">
-                <div class="logo-icon">F</div>
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 <div class="brand-text">
                     <div class="brand-name">FlowWriter</div>
                     <div class="brand-by">by DealSynth</div>
@@ -491,7 +504,7 @@
                     </button>
                 </form>
 
-                <div id="resultContainer" class="result-container" style="display: none;">
+                <div id="resultContainer" class="result-container">
                     <div class="result-box">
                         <div class="result-header">
                             <span class="result-label" id="resultLabel">Your Content</span>
@@ -523,115 +536,179 @@
         const promptInput = document.getElementById('prompt');
         const contentTypeSelect = document.getElementById('contentType');
 
-        // Content generation patterns
+        // Content generation patterns with variations
         const patterns = {
             instagram: [
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `🚀 ${topic}\n\nHere's what most people miss:\n\n→ Success isn't about luck\n→ It's about systems\n→ And taking action when it's uncomfortable\n\nI'm sharing everything I learned the hard way.\n\nAre you in or are you out?\n\n✨ DM me 'READY' to level up\n\n#Growth #Success #Entrepreneur`,
-                    useQuote: false
+                    generate: (topic) => `🚀 ${topic}\n\nHere's what most people miss:\n\n→ Success isn't about luck\n→ It's about systems\n→ And taking action when it's uncomfortable\n\nI'm sharing everything I learned the hard way.\n\nAre you in or are you out?\n\n✨ DM me 'READY' to level up\n\n#Growth #Success #Entrepreneur`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `💎 ${topic}\n\nThe truth nobody tells you?\n\nYou don't need more information. You need better execution.\n\nStop consuming. Start creating.\n\nLink in bio for the complete system.\n\n#Hustle #DigitalCreator #LevelUp`,
-                    useQuote: false
+                    generate: (topic) => `💎 The truth about ${topic}?\n\nYou don't need more information. You need better execution.\n\nStop consuming. Start creating.\n\nLink in bio for the complete system.\n\n#Hustle #DigitalCreator #LevelUp`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nEveryone wants the results. Nobody wants the process.\n\nThat's the difference between dreamers and builders.\n\nWhich one are you?\n\nComment below 👇\n\n#EntrepreneurLife #BuildInPublic #Success`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nEveryone wants the results. Nobody wants the process.\n\nThat's the difference between dreamers and builders.\n\nWhich one are you?\n\nComment below 👇\n\n#EntrepreneurLife #BuildInPublic #Success`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `⚡ ${topic}\n\n"The best time to start was yesterday. The second best time is now."\n\nI'm living proof this works.\n\nFrom zero to six figures using one simple framework.\n\nWant to know how? Check the link in bio.\n\n#Motivation #BusinessGrowth #SuccessStory`,
-                    useQuote: true
+                    generate: (topic) => `⚡ ${topic}\n\n"The best time to start was yesterday. The second best time is now."\n\nI'm living proof this works.\n\nFrom zero to six figures using one simple framework.\n\nWant to know how? Check the link in bio.\n\n#Motivation #BusinessGrowth #SuccessStory`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `🎯 ${topic}\n\nHot take: Your comfort zone is killing your potential.\n\nI stayed comfortable for 3 years. Made $0.\n\nThen I took a risk. Everything changed.\n\nWhat's holding YOU back?\n\n#MindsetShift #Entrepreneur #TakeAction`,
-                    useQuote: false
+                    generate: (topic) => `🎯 Hot take about ${topic}:\n\nYour comfort zone is killing your potential.\n\nI stayed comfortable for 3 years. Made $0.\n\nThen I took a risk. Everything changed.\n\nWhat's holding YOU back?\n\n#MindsetShift #Entrepreneur #TakeAction`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nMost people overcomplicate this.\n\nThe formula is simple:\n1. Learn the system\n2. Execute daily\n3. Iterate based on results\n\nThat's it. That's the secret.\n\nSave this post for later.\n\n#BusinessTips #Productivity #Success`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nMost people overcomplicate this.\n\nThe formula is simple:\n1. Learn the system\n2. Execute daily\n3. Iterate based on results\n\nThat's it. That's the secret.\n\nSave this post for later.\n\n#BusinessTips #Productivity #Success`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `💪 ${topic}\n\nI see a lot of people waiting for "the perfect moment."\n\nHere's the reality: It doesn't exist.\n\nStart messy. Refine later. But START.\n\nYour future self will thank you.\n\n#StartNow #EntrepreneurMindset #NoExcuses`,
-                    useQuote: false
+                    generate: (topic) => `💪 Real talk about ${topic}:\n\nI see a lot of people waiting for "the perfect moment."\n\nHere's the reality: It doesn't exist.\n\nStart messy. Refine later. But START.\n\nYour future self will thank you.\n\n#StartNow #EntrepreneurMindset #NoExcuses`
                 }
             ],
             twitter: [
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `${topic}\n\nHere's the framework nobody talks about:\n\n🧵👇\n\n1/ Most people fail because they focus on tactics, not systems.\n\nTactics change. Systems scale.\n\n2/ The 3-step method I use:\n\n• Morning: Deep focus work\n• Afternoon: Execution mode\n• Evening: Strategic planning\n\nSimple but powerful.\n\n3/ Results speak for themselves:\n\n→ 10x productivity\n→ Half the stress\n→ Actual progress\n\n4/ Want the full breakdown? DM me.\n\nLet's build different. 🚀`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nHere's the framework nobody talks about:\n\n🧵👇\n\n1/ Most people fail because they focus on tactics, not systems.\n\nTactics change. Systems scale.\n\n2/ The 3-step method I use:\n\n• Morning: Deep focus work\n• Afternoon: Execution mode\n• Evening: Strategic planning\n\nSimple but powerful.\n\n3/ Results speak for themselves:\n\n→ 10x productivity\n→ Half the stress\n→ Actual progress\n\n4/ Want the full breakdown? DM me.\n\nLet's build different. 🚀`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nA thread on what I learned the hard way:\n\n1/ You don't have an information problem.\n\nYou have an execution problem.\n\n2/ Stop learning. Start doing.\n\nEvery course, every book, every video is just delaying action.\n\n3/ The only thing that matters:\n\nShipping. Daily.\n\n4/ That's it. That's the tweet.\n\nRT if this hit home.`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nA thread on what I learned the hard way:\n\n1/ You don't have an information problem.\n\nYou have an execution problem.\n\n2/ Stop learning. Start doing.\n\nEvery course, every book, every video is just delaying action.\n\n3/ The only thing that matters:\n\nShipping. Daily.\n\n4/ That's it. That's the tweet.\n\nRT if this hit home.`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `${topic}\n\nLet me save you 3 years of mistakes:\n\n🧵\n\n1/ "Work harder" is terrible advice.\n\nWork smarter. Build systems.\n\n2/ Your calendar = your priorities.\n\nIf it's not scheduled, it won't happen.\n\n3/ Focus > hustle.\n\n4 focused hours beats 12 distracted ones.\n\n4/ Consistency compounds.\n\nShow up daily. Watch what happens.\n\n5/ Follow for more real talk on building online 💪`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nLet me save you 3 years of mistakes:\n\n🧵\n\n1/ "Work harder" is terrible advice.\n\nWork smarter. Build systems.\n\n2/ Your calendar = your priorities.\n\nIf it's not scheduled, it won't happen.\n\n3/ Focus > hustle.\n\n4 focused hours beats 12 distracted ones.\n\n4/ Consistency compounds.\n\nShow up daily. Watch what happens.\n\n5/ Follow for more real talk on building online 💪`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `${topic}\n\nUnpopular opinion incoming:\n\n🧵\n\n1/ Most productivity advice is garbage.\n\nWake up at 5am? Cold showers? Doesn't matter if you have no system.\n\n2/ Here's what actually works:\n\n✓ Clear goals\n✓ Simple processes\n✓ Daily execution\n\n3/ I went from overwhelmed to organized in 30 days using this.\n\n4/ Want the full system? Link in bio.\n\nLet's win together 🎯`,
-                    useQuote: false
+                    generate: (topic) => `Unpopular opinion about ${topic}:\n\n🧵\n\n1/ Most advice is garbage.\n\nWake up at 5am? Cold showers? Doesn't matter if you have no system.\n\n2/ Here's what actually works:\n\n✓ Clear goals\n✓ Simple processes\n✓ Daily execution\n\n3/ I went from overwhelmed to organized in 30 days using this.\n\n4/ Want the full system? Link in bio.\n\nLet's win together 🎯`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nThe hardest lesson I learned:\n\n1/ Nobody is coming to save you.\n\n2/ Your success is 100% your responsibility.\n\n3/ Stop waiting for permission. Start building.\n\n4/ The best time was 5 years ago. The second best time is now.\n\n5/ RT if you needed this reminder.`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nThe hardest lesson I learned:\n\n1/ Nobody is coming to save you.\n\n2/ Your success is 100% your responsibility.\n\n3/ Stop waiting for permission. Start building.\n\n4/ The best time was 5 years ago. The second best time is now.\n\n5/ RT if you needed this reminder.`
                 }
             ],
             tiktok: [
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `POV: ${topic} 😳\n\n[Hook them in first 3 seconds]\n\nI used to think success was about working 24/7.\n\nThen I discovered this ONE thing that changed everything...\n\n[Build tension]\n\nNow I work 4 hours a day and make 10x more.\n\nWant to know the secret? \n\nComment 'FLOW' and I'll send you the breakdown 🚀\n\n#Success #ProductivityHacks #EntrepreneurLife`,
-                    useQuote: false
+                    generate: (topic) => `POV: ${topic} 😳\n\n[Hook them in first 3 seconds]\n\nI used to think success was about working 24/7.\n\nThen I discovered this ONE thing that changed everything...\n\n[Build tension]\n\nNow I work 4 hours a day and make 10x more.\n\nWant to know the secret? \n\nComment 'FLOW' and I'll send you the breakdown 🚀\n\n#Success #ProductivityHacks #EntrepreneurLife`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `Stop scrolling. This will change your life. 🎯\n\n${topic}\n\n[Show before/after or transformation]\n\nEveryone's talking about working smarter, not harder.\n\nBut nobody shows you HOW.\n\nUntil now.\n\nDM me 'SYSTEM' for the complete guide.\n\nBut only if you're actually ready to do the work 💪\n\n#BusinessTips #MakeMoneyOnline #SuccessMindset`,
-                    useQuote: false
+                    generate: (topic) => `Stop scrolling. This will change your life. 🎯\n\n${topic}\n\n[Show before/after or transformation]\n\nEveryone's talking about working smarter, not harder.\n\nBut nobody shows you HOW.\n\nUntil now.\n\nDM me 'SYSTEM' for the complete guide.\n\nBut only if you're actually ready to do the work 💪\n\n#BusinessTips #MakeMoneyOnline #SuccessMindset`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\n[Point at camera]\n\nIf you're working hard but seeing zero results, you're missing ONE thing.\n\nSystems.\n\n[Transition]\n\nI went from broke to six figures in 8 months using this exact framework.\n\nIt's not sexy. But it WORKS.\n\nLink in bio. Let's get it.\n\n#Entrepreneur #SuccessTips #Motivation`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\n[Point at camera]\n\nIf you're working hard but seeing zero results, you're missing ONE thing.\n\nSystems.\n\n[Transition]\n\nI went from broke to six figures in 8 months using this exact framework.\n\nIt's not sexy. But it WORKS.\n\nLink in bio. Let's get it.\n\n#Entrepreneur #SuccessTips #Motivation`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `📢 Attention! ${topic}\n\n[Grab attention immediately]\n\nThe biggest lie you've been told:\n\n"Just work harder."\n\nNah. Work SMARTER.\n\n[Show the solution]\n\nI'm dropping my complete framework for FREE.\n\nComment 'READY' if you want it 👇\n\n#GrowthMindset #HustleCulture #SuccessFormula`,
-                    useQuote: false
+                    generate: (topic) => `📢 Attention! ${topic}\n\n[Grab attention immediately]\n\nThe biggest lie you've been told:\n\n"Just work harder."\n\nNah. Work SMARTER.\n\n[Show the solution]\n\nI'm dropping my complete framework for FREE.\n\nComment 'READY' if you want it 👇\n\n#GrowthMindset #HustleCulture #SuccessFormula`
                 },
                 {
-                    hasEmoji: true,
-                    structure: (topic) => `🔥 ${topic}\n\nReal talk: Most people are doing this WRONG.\n\n[Show common mistakes]\n\nThey grind 80 hours a week and stay broke.\n\nMeanwhile, I work 20 hours and...\n\n[Show results]\n\nWant to know the difference?\n\nSave this video and follow for part 2 ⚡\n\n#BusinessGrowth #ProductivityTips #SmartWork`,
-                    useQuote: false
+                    generate: (topic) => `🔥 ${topic}\n\nReal talk: Most people are doing this WRONG.\n\n[Show common mistakes]\n\nThey grind 80 hours a week and stay broke.\n\nMeanwhile, I work 20 hours and...\n\n[Show results]\n\nWant to know the difference?\n\nSave this video and follow for part 2 ⚡\n\n#BusinessGrowth #ProductivityTips #SmartWork`
                 }
             ],
             linkedin: [
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nI learned something painful last year:\n\nWorking harder doesn't mean working better.\n\nI was putting in 80-hour weeks, hustling non-stop, and my business was barely growing.\n\nThen I discovered what elite performers do differently:\n\nThey build systems, not to-do lists.\n\nHere's what changed for me:\n\n→ Structured my day into focused blocks\n→ Automated repetitive tasks\n→ Prioritized high-leverage activities only\n\nThe result? 10x output in half the time.\n\nWhat's one system you've built that transformed your productivity?\n\n#Leadership #Productivity #BusinessGrowth`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nI learned something painful last year:\n\nWorking harder doesn't mean working better.\n\nI was putting in 80-hour weeks, hustling non-stop, and my business was barely growing.\n\nThen I discovered what elite performers do differently:\n\nThey build systems, not to-do lists.\n\nHere's what changed for me:\n\n→ Structured my day into focused blocks\n→ Automated repetitive tasks\n→ Prioritized high-leverage activities only\n\nThe result? 10x output in half the time.\n\nWhat's one system you've built that transformed your productivity?\n\n#Leadership #Productivity #BusinessGrowth`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nUnpopular opinion:\n\nMost productivity advice is surface-level.\n\nWake up early. Exercise. Meditate.\n\nAll good habits. But they miss the point.\n\nReal productivity comes from:\n\n✓ Clear systems\n✓ Ruthless prioritization\n✓ Consistent execution\n\nI spent 5 years learning this the hard way.\n\nNow I help others skip the trial and error.\n\nWhat's the best productivity lesson you've learned?\n\n#ProfessionalDevelopment #CareerGrowth #Leadership`,
-                    useQuote: false
+                    generate: (topic) => `${topic}\n\nUnpopular opinion:\n\nMost productivity advice is surface-level.\n\nWake up early. Exercise. Meditate.\n\nAll good habits. But they miss the point.\n\nReal productivity comes from:\n\n✓ Clear systems\n✓ Ruthless prioritization\n✓ Consistent execution\n\nI spent 5 years learning this the hard way.\n\nNow I help others skip the trial and error.\n\nWhat's the best productivity lesson you've learned?\n\n#ProfessionalDevelopment #CareerGrowth #Leadership`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\n"The secret to success is systems, not hustle." - Someone smarter than me\n\nAfter 7 years of entrepreneurship, I finally understand this.\n\nYou can't scale chaos. You can only scale order.\n\nHere's my framework:\n\n1. Document everything\n2. Automate what's repeatable\n3. Delegate what's scalable\n4. Focus on what only YOU can do\n\nThis took me from overwhelmed freelancer to 6-figure business owner.\n\nWhat's your biggest business challenge right now?\n\n#Entrepreneurship #BusinessStrategy #ScalingUp`,
-                    useQuote: true
+                    generate: (topic) => `${topic}\n\n"The secret to success is systems, not hustle."\n\nAfter 7 years of entrepreneurship, I finally understand this.\n\nYou can't scale chaos. You can only scale order.\n\nHere's my framework:\n\n1. Document everything\n2. Automate what's repeatable\n3. Delegate what's scalable\n4. Focus on what only YOU can do\n\nThis took me from overwhelmed freelancer to 6-figure business owner.\n\nWhat's your biggest business challenge right now?\n\n#Entrepreneurship #BusinessStrategy #ScalingUp`
                 },
                 {
-                    hasEmoji: false,
-                    structure: (topic) => `${topic}\n\nA thread on lessons from building in public:\n\nI've been sharing my journey for 18 months now.\n\nHere's what I've learned:\n\n→ Transparency builds trust faster than anything\n→ Your struggles resonate more than your wins\n→ Consistency matters more than perfection\n→
+                    generate: (topic) => `Lessons from ${topic}:\n\nI've been building in public for 18 months now.\n\nHere's what I've learned:\n\n→ Transparency builds trust faster than anything\n→ Your struggles resonate more than your wins\n→ Consistency matters more than perfection\n→ Community is everything\n\nThe journey isn't always pretty. But it's worth sharing.\n\nWhat's one lesson you've learned from building your business?\n\n#BuildInPublic #EntrepreneurJourney #BusinessLessons`
+                },
+                {
+                    generate: (topic) => `${topic}\n\nA framework that changed everything for me:\n\nThe 80/20 rule applied to business.\n\n20% of your actions drive 80% of results.\n\nHere's how I use it:\n\n1. Track everything for 30 days\n2. Identify the top 20%\n3. Double down on what works\n4. Eliminate or delegate the rest\n\nSimple but transformative.\n\nWhat's your most effective productivity hack?\n\n#ProductivityTips #BusinessEfficiency #SmartWork`
+                }
+            ]
+        };
+
+        const platformLabels = {
+            instagram: 'Instagram Caption',
+            twitter: 'X (Twitter) Thread',
+            tiktok: 'TikTok Hook',
+            linkedin: 'LinkedIn Post'
+        };
+
+        // Extract key topic from user input
+        function extractTopic(text) {
+            // Remove common words and get the essence
+            const words = text.toLowerCase().split(' ');
+            const stopWords = ['i', 'am', 'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'from', 'about', 'as', 'into', 'like', 'through', 'after', 'over', 'between', 'out', 'against', 'during', 'without', 'before', 'under', 'around', 'among'];
+            
+            const meaningfulWords = words.filter(word => 
+                word.length > 3 && !stopWords.includes(word)
+            );
+
+            // Take first 3-5 meaningful words or use original if short
+            if (meaningfulWords.length > 0) {
+                return meaningfulWords.slice(0, Math.min(5, meaningfulWords.length)).join(' ');
+            }
+            
+            return text.length > 50 ? text.substring(0, 47) + '...' : text;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const prompt = promptInput.value.trim();
+            const contentType = contentTypeSelect.value;
+
+            if (!prompt) return;
+
+            // Disable button and show loading
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Writing your content...';
+            
+            // Show result container with loading
+            resultContainer.classList.add('show');
+            resultText.innerHTML = '<div class="loading">Crafting your elite content</div>';
+
+            // Simulate AI processing time
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Extract topic from user input
+            const topic = extractTopic(prompt);
+
+            // Get random pattern for the selected platform
+            const platformPatterns = patterns[contentType];
+            const randomPattern = platformPatterns[Math.floor(Math.random() * platformPatterns.length)];
+            
+            // Generate content
+            const generatedContent = randomPattern.generate(topic);
+            
+            // Update result
+            resultLabel.textContent = platformLabels[contentType];
+            resultText.textContent = generatedContent;
+
+            // Re-enable button
+            generateBtn.disabled = false;
+            generateBtn.textContent = 'Generate Premium Content';
+        });
+
+        copyBtn.addEventListener('click', async () => {
+            const text = resultText.textContent;
+            
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtn.textContent = 'Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copyBtn.textContent = 'Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
